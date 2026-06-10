@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarbonMate - Frogsleap Foundation Solar MRV Dashboard</title>
+  <!-- Google Fonts: Outfit for Headings, Inter for Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN for clean graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light-theme">
+
+  <!-- 1. LANDING PAGE VIEW -->
+  <div id="landing-page-view">
+    <!-- Landing Navigation Header -->
+    <header class="landing-header">
+      <div class="landing-brand">
+        <div class="landing-logo-container">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 20 2c0 3-1 4.5-2.1 10.2A7 7 0 0 1 11 20Z" fill="rgba(16,185,129,0.2)"/>
+            <path d="M9.8 6.1l8.1 8.1M13.2 4.4l6.4 6.4M6.7 9.8l5.5 5.5"/>
+            <path d="M20 2L4 18M4 18v4h4" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="landing-brand-text">
+          <span class="landing-name">CarbonMate</span>
+          <span class="landing-subtitle">by Frogsleap</span>
+        </div>
+      </div>
+      <nav class="landing-nav-links">
+        <a href="#features-section">Features</a>
+        <a href="#calculator-section">Impact Calculator</a>
+        <a href="#about-section">Foundation</a>
+      </nav>
+      <button class="btn btn-primary" id="launch-app-btn-nav">
+        <span>Launch App</span>
+        <i data-lucide="arrow-right"></i>
+      </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="landing-hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>Aggregating Rural Solar for Climate Finance</span>
+        </div>
+        <h1>Empowering Communities through Solar Carbon Finance</h1>
+        <p>CarbonMate enables the Frogsleap Foundation to record household solar profiles, verify monthly generation, and pool clean energy assets into high-value carbon-readiness portfolios.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="enter-portal-hero-btn">
+            <span>Enter Auditor Portal</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+          <a href="#calculator-section" class="btn btn-secondary btn-lg">
+            <span>Try Carbon Calculator</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card-wrapper">
+          <div class="visual-card float-card-1 glass-card">
+            <div class="visual-card-header">
+              <span class="v-label">AGGREGATED CO₂ REDUCTION</span>
+              <i data-lucide="leaf" class="text-green"></i>
+            </div>
+            <div class="v-value" id="landing-hero-co2">8.05 tons</div>
+            <span class="v-sub text-green"><i data-lucide="arrow-up-right"></i> +12% from last month</span>
+          </div>
+          <div class="visual-card float-card-2 glass-card">
+            <div class="visual-card-header">
+              <span class="v-label">VERIFIED HOUSEHOLDS</span>
+              <i data-lucide="users" class="text-cyan"></i>
+            </div>
+            <div class="v-value" id="landing-hero-households">8 Sites</div>
+            <span class="v-sub">100% GPS coordinates logged</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats strip -->
+    <section class="landing-stats-strip">
+      <div class="landing-stat-item">
+        <h4>19.7 kWp</h4>
+        <p>Aggregated Solar Capacity</p>
+      </div>
+      <div class="landing-stat-item border-left">
+        <h4>44.8 kWh</h4>
+        <p>Total Storage Capacity</p>
+      </div>
+      <div class="landing-stat-item border-left">
+        <h4>8,054 kg</h4>
+        <p>Avoided CO₂ Equivalent</p>
+      </div>
+      <div class="landing-stat-item border-left">
+        <h4>366</h4>
+        <p>Trees Planted Equiv.</p>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="landing-features" id="features-section">
+      <div class="section-heading">
+        <h2>Three Core Systems. One Unified Portal.</h2>
+        <p>Bringing transparency, auditability, and validation to small-scale community solar initiatives.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass-card">
+          <div class="feature-icon-wrapper bg-soft-primary"><i data-lucide="home" class="text-primary"></i></div>
+          <h3>1. Household Profiles</h3>
+          <p>Create secure digital footprints for solar recipients. Record coordinates, hardware capacities, battery specs, and photo audit trails.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon-wrapper bg-soft-cyan"><i data-lucide="shield-check" class="text-cyan"></i></div>
+          <h3>2. Auditable MRV Tracking</h3>
+          <p>Quantify carbon displacement. Log monthly generation data and smart-meter evidence, checked by third-party auditors.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon-wrapper bg-soft-green"><i data-lucide="award" class="text-green"></i></div>
+          <h3>3. Carbon Finance Portfolio</h3>
+          <p>Pool micro-solar projects together. Generate readiness reports, calculate additionality, and download verified aggregation certificates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Impact Calculator Section -->
+    <section class="landing-calculator" id="calculator-section">
+      <div class="calculator-container glass-card">
+        <div class="calculator-info">
+          <h2>Estimate Your Community Solar Impact</h2>
+          <p>Use our interactive model to calculate estimated energy output and carbon avoidance based on localized emission factors in Vietnam.</p>
+          <div class="calc-formula-tip">
+            <strong>Baseline Emissions Factors:</strong>
+            <ul>
+              <li>Diesel Generator: 0.85 kg CO₂/kWh</li>
+              <li>Kerosene Lamps: 0.90 kg CO₂/kWh eq</li>
+              <li>Utility Grid (VN): 0.72 kg CO₂/kWh</li>
+              <li>Biomass / Wood Stoves: 1.20 kg CO₂/kWh eq</li>
+            </ul>
+          </div>
+        </div>
+        <div class="calculator-card">
+          <div class="calc-input-group">
+            <div class="calc-label-row">
+              <label for="calc-capacity">Aggregate Solar Capacity:</label>
+              <span class="calc-val-display" id="calc-capacity-val">10.0 kWp</span>
+            </div>
+            <input type="range" id="calc-capacity" min="0.5" max="100" step="0.5" value="10" class="calc-slider">
+          </div>
+
+          <div class="calc-input-group">
+            <label for="calc-baseline">Displaced Baseline Energy Source:</label>
+            <select id="calc-baseline" class="form-input w-full">
+              <option value="diesel">Diesel Generator (0.85 kg/kWh)</option>
+              <option value="kerosene">Kerosene Lamps (0.90 kg/kWh eq)</option>
+              <option value="grid" selected>High-Carbon Utility Grid (0.72 kg/kWh)</option>
+              <option value="biomass">Biomass / Wood Cookstoves (1.20 kg/kWh eq)</option>
+            </select>
+          </div>
+
+          <hr class="divider">
+
+          <div class="calc-results-grid">
+            <div class="calc-result-box">
+              <span class="calc-result-label">Est. Annual Production</span>
+              <h4 id="calc-gen-result">15,330 kWh</h4>
+            </div>
+            <div class="calc-result-box green-highlight">
+              <span class="calc-result-label">Avoided CO₂ Emissions</span>
+              <h4 id="calc-co2-result" class="text-green">11.04 tons</h4>
+            </div>
+            <div class="calc-result-box" style="grid-column: 1 / -1;">
+              <span class="calc-result-label">Ecological Equivalence</span>
+              <h5 id="calc-trees-result" class="text-primary">Equiv. to ~502 trees planted / year</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Area -->
+    <section class="landing-cta" id="about-section">
+      <div class="cta-inner glass-card">
+        <h2>Accelerating Clean Energy Access & Carbon Financing</h2>
+        <p>Frogsleap Foundation aggregates solar micro-assets to prove localized climate impact and unlock international carbon investments for local villages.</p>
+        <button class="btn btn-primary btn-lg" id="enter-portal-cta-btn">
+          <span>Enter Portal Workspace</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Landing Footer -->
+    <footer class="landing-footer">
+      <p>© 2026 Frogsleap Foundation. All rights reserved. CarbonMate is licensed for community-level MRV monitoring.</p>
+    </footer>
+  </div>
+
+  <!-- 2. MAIN APP WORKSPACE CONTAINER -->
+  <div class="app-layout" id="app-workspace-view" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-container">
+          <svg class="logo-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Outline Leaf shape -->
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 20 2c0 3-1 4.5-2.1 10.2A7 7 0 0 1 11 20Z" fill="rgba(255,255,255,0.2)"/>
+            <!-- Solar grid diagonals inside leaf -->
+            <path d="M9.8 6.1l8.1 8.1M13.2 4.4l6.4 6.4M6.7 9.8l5.5 5.5"/>
+            <!-- Main leaf stem/axis -->
+            <path d="M20 2L4 18M4 18v4h4" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">CarbonMate</span>
+          <span class="brand-tagline">Frogsleap Foundation</span>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary btn-sm" id="back-to-landing-btn" style="margin-bottom: 20px; width: 100%; border-radius: 8px;">
+        <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
+        <span>Back to Portal Home</span>
+      </button>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="households">
+          <i data-lucide="home"></i>
+          <span>Household Profiles</span>
+        </button>
+        <button class="nav-item" data-tab="mrv">
+          <i data-lucide="shield-check"></i>
+          <span>MRV Tracking</span>
+        </button>
+        <button class="nav-item" data-tab="readiness">
+          <i data-lucide="award"></i>
+          <span>Carbon Readiness</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-status">
+          <span class="status-indicator online"></span>
+          <span>Offline Storage Sync</span>
+        </div>
+        <button id="reset-data-btn" class="btn btn-secondary btn-sm">
+          <i data-lucide="rotate-ccw"></i>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      
+      <!-- Top Header Bar -->
+      <header class="top-header">
+        <div class="header-title-area">
+          <h1 id="current-tab-title">Dashboard Overview</h1>
+          <p id="current-tab-subtitle" class="text-secondary">Summary of community solar carbon assets.</p>
+        </div>
+        <div class="quick-stats-bar">
+          <div class="quick-stat">
+            <span class="stat-label">Aggregated Avoided CO₂</span>
+            <span class="stat-val text-primary" id="header-total-co2">0.00 tons</span>
+          </div>
+          <div class="quick-stat">
+            <span class="stat-label">Active Portfolio</span>
+            <span class="stat-val text-cyan" id="header-active-count">0 / 0 systems</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Tab Content Area -->
+      <div class="tab-view-container">
+
+        <!-- 1. DASHBOARD TAB -->
+        <section id="dashboard-tab" class="tab-panel active">
+          <!-- Stat Grid -->
+          <div class="stats-grid">
+            <div class="stat-card glass-card">
+              <div class="stat-icon-wrapper bg-soft-primary">
+                <i data-lucide="zap" class="text-primary"></i>
+              </div>
+              <div class="stat-data">
+                <span class="stat-card-label">Total System Capacity</span>
+                <h3 class="stat-card-value" id="dash-total-kwp">0.0 kWp</h3>
+                <span class="stat-card-sub" id="dash-avg-capacity">0.0 kWp average capacity</span>
+              </div>
+            </div>
+            <div class="stat-card glass-card">
+              <div class="stat-icon-wrapper bg-soft-cyan">
+                <i data-lucide="activity" class="text-cyan"></i>
+              </div>
+              <div class="stat-data">
+                <span class="stat-card-label">Total Generation (YTD)</span>
+                <h3 class="stat-card-value" id="dash-total-kwh">0 kWh</h3>
+                <span class="stat-card-sub" id="dash-monthly-generation">0 kWh generated this month</span>
+              </div>
+            </div>
+            <div class="stat-card glass-card">
+              <div class="stat-icon-wrapper bg-soft-green">
+                <i data-lucide="leaf" class="text-green"></i>
+              </div>
+              <div class="stat-data">
+                <span class="stat-card-label">Avoided CO₂ Emissions</span>
+                <h3 class="stat-card-value" id="dash-total-co2">0.00 tCO₂e</h3>
+                <span class="stat-card-sub" id="dash-equivalent-trees">Equivalent to 0 trees planted</span>
+              </div>
+            </div>
+            <div class="stat-card glass-card">
+              <div class="stat-icon-wrapper bg-soft-purple">
+                <i data-lucide="battery-charging" class="text-purple"></i>
+              </div>
+              <div class="stat-data">
+                <span class="stat-card-label">Aggregated Storage</span>
+                <h3 class="stat-card-value" id="dash-total-storage">0.0 kWh</h3>
+                <span class="stat-card-sub" id="dash-battery-ratio">0% households with batteries</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="charts-grid">
+            <div class="chart-card glass-card">
+              <div class="chart-card-header">
+                <h4>Avoided CO₂ Emissions Trend</h4>
+                <p class="text-secondary text-xs">Avoided CO₂ emissions in kilograms per month</p>
+              </div>
+              <div class="chart-body">
+                <canvas id="co2TrendChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card glass-card">
+              <div class="chart-card-header">
+                <h4>Energy Production vs Status</h4>
+                <p class="text-secondary text-xs">Monthly energy output (kWh) by household</p>
+              </div>
+              <div class="chart-body">
+                <canvas id="generationBarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Table / Map Section -->
+          <div class="dashboard-details-grid">
+            <div class="portfolio-summary glass-card">
+              <div class="panel-header">
+                <h4 class="font-outfit">Active Household Portfolios</h4>
+                <button class="btn btn-link text-primary btn-sm" id="view-all-households-link">View Registry <i data-lucide="arrow-right"></i></button>
+              </div>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Owner</th>
+                      <th>Region</th>
+                      <th>Capacity</th>
+                      <th>Baseline</th>
+                      <th>Avoided CO₂ (YTD)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-portfolio-table-body">
+                    <!-- Dynamic Rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="distribution-card glass-card">
+              <div class="panel-header">
+                <h4 class="font-outfit">Project Status & Baseline mix</h4>
+              </div>
+              <div class="distribution-content">
+                <div class="status-metric-list">
+                  <div class="status-metric-item">
+                    <span class="bullet bg-green"></span>
+                    <span class="metric-label">Active / Stable</span>
+                    <span class="metric-val" id="status-active-pct">0%</span>
+                  </div>
+                  <div class="status-metric-item">
+                    <span class="bullet bg-warning"></span>
+                    <span class="metric-label">Degraded</span>
+                    <span class="metric-val" id="status-degraded-pct">0%</span>
+                  </div>
+                  <div class="status-metric-item">
+                    <span class="bullet bg-danger"></span>
+                    <span class="metric-label">Offline</span>
+                    <span class="metric-val" id="status-offline-pct">0%</span>
+                  </div>
+                </div>
+                <hr class="divider">
+                <div class="baseline-mix-list">
+                  <h5>Baseline Energy Replacement</h5>
+                  <div class="baseline-progress-bars" id="baseline-mix-progress">
+                    <!-- Progress bars filled dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 2. HOUSEHOLD PROFILES TAB -->
+        <section id="households-tab" class="tab-panel">
+          <!-- Filter Controls -->
+          <div class="filter-bar glass-card">
+            <div class="search-box">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="household-search-input" placeholder="Search by owner name, region, or baseline...">
+            </div>
+            
+            <div class="filter-selects">
+              <select id="filter-region" class="form-input">
+                <option value="">All Regions</option>
+                <!-- Filled dynamically -->
+              </select>
+              <select id="filter-baseline" class="form-input">
+                <option value="">All Baselines</option>
+                <option value="diesel">Diesel Generators</option>
+                <option value="kerosene">Kerosene Lamps</option>
+                <option value="grid">High-Carbon Grid</option>
+                <option value="biomass">Biomass / Wood</option>
+              </select>
+              <select id="filter-status" class="form-input">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Degraded">Degraded</option>
+                <option value="Offline">Offline</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" id="open-add-household-btn">
+              <i data-lucide="plus"></i>
+              <span>Add Household</span>
+            </button>
+          </div>
+
+          <!-- Household Cards Grid -->
+          <div class="cards-grid" id="households-cards-container">
+            <!-- Filled dynamically -->
+          </div>
+        </section>
+
+
+        <!-- 3. MRV TRACKING TAB -->
+        <section id="mrv-tab" class="tab-panel">
+          <!-- MRV Stats Panel -->
+          <div class="mrv-stats-grid">
+            <div class="mrv-stat-card glass-card">
+              <h4 id="mrv-verified-count">0</h4>
+              <p class="text-secondary">Verified Records</p>
+              <span class="mrv-badge badge-green">Ready for Credits</span>
+            </div>
+            <div class="mrv-stat-card glass-card">
+              <h4 id="mrv-pending-count">0</h4>
+              <p class="text-secondary">Pending Auditor Review</p>
+              <span class="mrv-badge badge-warning">Awaiting Approval</span>
+            </div>
+            <div class="mrv-stat-card glass-card">
+              <h4 id="mrv-flagged-count">0</h4>
+              <p class="text-secondary">Flagged / Issue Alert</p>
+              <span class="mrv-badge badge-danger">Requires Action</span>
+            </div>
+            <div class="mrv-stat-card glass-card">
+              <h4 id="mrv-total-verified-co2">0.00 t</h4>
+              <p class="text-secondary">Audited Avoided CO₂</p>
+              <span class="mrv-badge badge-primary">MRV Verified</span>
+            </div>
+          </div>
+
+          <!-- Log Controls & Logs List -->
+          <div class="mrv-log-manager glass-card">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <h3>Monthly Performance Logs</h3>
+                <p class="text-secondary">Official solar generation reporting logs and evidence files.</p>
+              </div>
+              <button class="btn btn-primary" id="open-add-log-btn">
+                <i data-lucide="clipboard-list"></i>
+                <span>Log Performance Record</span>
+              </button>
+            </div>
+
+            <div class="table-container mrv-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Household</th>
+                    <th>Report Month</th>
+                    <th>Energy Generated</th>
+                    <th>System Status</th>
+                    <th>Validation Evidence</th>
+                    <th>Avoided CO₂</th>
+                    <th>Verification Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="mrv-logs-table-body">
+                  <!-- Filled dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 4. CARBON READINESS & REPORT TAB -->
+        <section id="readiness-tab" class="tab-panel">
+          <div class="readiness-split-layout">
+            
+            <div class="readiness-checklist-column">
+              <div class="glass-card panel-info-card">
+                <h3>Frogsleap Solar Portfolio Readiness</h3>
+                <p class="text-secondary">Below is the status of your micro-solar aggregated portfolio in preparation for Gold Standard, Verra, or bilateral Climate Finance programs.</p>
+                
+                <div class="readiness-score-radial">
+                  <div class="radial-progress-circle" id="readiness-progress-circle">
+                    <svg viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="40" class="circle-bg" />
+                      <circle cx="50" cy="50" r="40" class="circle-progress" id="readiness-radial-fill" stroke-dasharray="251.2" stroke-dashoffset="251.2" />
+                    </svg>
+                    <div class="radial-text">
+                      <span class="radial-score-val" id="readiness-percentage-score">0%</span>
+                      <span class="radial-score-label">Readiness Score</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Verification Checks -->
+              <div class="glass-card criteria-card">
+                <h4>Carbon Credit Eligibility Checklist</h4>
+                <div class="criteria-list">
+                  <div class="criteria-item verified" id="chk-additionality">
+                    <div class="criteria-icon"><i data-lucide="check-circle-2"></i></div>
+                    <div class="criteria-details">
+                      <h5>1. Additionality Verified</h5>
+                      <p class="text-secondary">Community solar supports energy-poor regions with off-grid or high-emission baselines. Carbon revenue is verified as crucial for continuous operation.</p>
+                    </div>
+                  </div>
+                  <div class="criteria-item" id="chk-mrv">
+                    <div class="criteria-icon"><i data-lucide="circle"></i></div>
+                    <div class="criteria-details">
+                      <h5>2. MRV Framework Status</h5>
+                      <p class="text-secondary">Requires monthly energy generation records and operational status updates for at least 80% of systems. (Status: <span id="mrv-completeness-status">0% complete</span>)</p>
+                    </div>
+                  </div>
+                  <div class="criteria-item" id="chk-evidence">
+                    <div class="criteria-icon"><i data-lucide="circle"></i></div>
+                    <div class="criteria-details">
+                      <h5>3. Verification Evidence Sufficiency</h5>
+                      <p class="text-secondary">Smart meter records, utility receipts, or inspection photographs must be uploaded and verified for billing. (Status: <span id="evidence-verification-status">0/0 logs verified</span>)</p>
+                    </div>
+                  </div>
+                  <div class="criteria-item" id="chk-leakage">
+                    <div class="criteria-icon"><i data-lucide="check-circle-2"></i></div>
+                    <div class="criteria-details">
+                      <h5>4. Double Counting & Leakage Mitigation</h5>
+                      <p class="text-secondary">GPS coordinates logged for all households. All system Serial Numbers registered to prevent secondary credit allocation.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Report Generator / Certificate Column -->
+            <div class="readiness-report-column">
+              <div class="glass-card report-preview-card">
+                <div class="report-preview-header">
+                  <i data-lucide="file-text" class="text-primary"></i>
+                  <h4>Aggregation Portfolio Report</h4>
+                  <button class="btn btn-primary btn-sm ml-auto" id="generate-pdf-report-btn">
+                    <i data-lucide="printer"></i>
+                    <span>Print/Save PDF</span>
+                  </button>
+                </div>
+                <div class="report-doc-wrapper" id="printable-report-doc">
+                  <div class="report-doc-inner">
+                    <!-- Dynamic Printable Content -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+
+  <!-- ================= MODALS & DRAWER OVERLAYS ================= -->
+
+  <!-- Drawer: Create/Edit Household Profile (Right Slide-out) -->
+  <div class="drawer-overlay" id="household-drawer-overlay">
+    <div class="drawer glass-modal" id="household-drawer">
+      <div class="drawer-header">
+        <h3 id="drawer-title">New Household Profile</h3>
+        <button class="btn-close" id="close-household-drawer-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="household-form" class="drawer-form">
+        <input type="hidden" id="household-id-field">
+        
+        <div class="form-group">
+          <label for="hh-owner-name">Household Representative / Owner Name *</label>
+          <input type="text" id="hh-owner-name" required placeholder="e.g. Nguyễn Văn A">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hh-region">Region / Village / Province *</label>
+            <input type="text" id="hh-region" required placeholder="e.g. Duyên Hải, Trà Vinh">
+          </div>
+          <div class="form-group">
+            <label for="hh-status">System Operational Status *</label>
+            <select id="hh-status" class="form-input">
+              <option value="Active">Active / Stable</option>
+              <option value="Degraded">Degraded Performance</option>
+              <option value="Offline">Offline / Needs Repair</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hh-lat">Latitude Coordinate *</label>
+            <input type="number" step="0.000001" id="hh-lat" required placeholder="e.g. 9.6548">
+          </div>
+          <div class="form-group">
+            <label for="hh-lng">Longitude Coordinate *</label>
+            <input type="number" step="0.000001" id="hh-lng" required placeholder="e.g. 106.3982">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hh-capacity">Solar System Capacity (kWp) *</label>
+            <input type="number" step="0.1" id="hh-capacity" required placeholder="e.g. 2.4" min="0.1">
+          </div>
+          <div class="form-group">
+            <label for="hh-purpose">Primary Solar Energy Purpose *</label>
+            <select id="hh-purpose" class="form-input" required>
+              <option value="Home Lighting">Residential Lighting</option>
+              <option value="Shrimp Pond Aeration">Shrimp Pond Aeration</option>
+              <option value="Agricultural Pump">Agricultural Water Pump</option>
+              <option value="Retail Shop">Retail / Grocery Shop</option>
+              <option value="School Power">Community School / Medical Station</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hh-battery-cap">Battery Storage Capacity (kWh)</label>
+            <input type="number" step="0.1" id="hh-battery-cap" placeholder="0.0 if none" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label for="hh-battery-type">Battery Chemistry</label>
+            <select id="hh-battery-type" class="form-input">
+              <option value="None">No Battery (Grid/Direct-use)</option>
+              <option value="Lithium-ion">Lithium-ion (LiFePO4)</option>
+              <option value="Lead-acid">Deep-cycle Lead-acid</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hh-baseline">Baseline Energy Source (Before Solar) *</label>
+            <select id="hh-baseline" class="form-input" required>
+              <option value="diesel">Diesel Generator (0.85 kg CO₂/kWh)</option>
+              <option value="kerosene">Kerosene Lamps (0.90 kg CO₂/kWh eq)</option>
+              <option value="grid">High-Carbon Utility Grid (0.72 kg CO₂/kWh)</option>
+              <option value="biomass">Biomass / Wood Cooking Fires (1.20 kg CO₂/kWh eq)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="hh-install-date">Installation Date *</label>
+            <input type="date" id="hh-install-date" required value="2026-01-01">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Installation / Household Photo</label>
+          <div class="photo-upload-box" id="photo-dropzone">
+            <i data-lucide="image" class="upload-icon"></i>
+            <span class="upload-text">Drag & drop or Click to upload photo</span>
+            <input type="file" id="hh-photo-input" accept="image/*" class="file-hidden">
+            <div class="preview-thumbnail-container" id="upload-preview-thumbnail"></div>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-household-drawer-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-household-btn">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Modal: Household Profile Details -->
+  <div class="modal-overlay" id="household-detail-overlay">
+    <div class="modal-card glass-modal" id="household-detail-modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="detail-owner-name">Household Detail</h3>
+          <p id="detail-region-badge" class="text-secondary text-sm">Tra Vinh Region</p>
+        </div>
+        <button class="btn-close" id="close-household-detail-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="detail-split">
+          <!-- Column 1: Core Details -->
+          <div class="detail-info-pane">
+            <div class="detail-photo-frame" id="detail-photo-frame">
+              <!-- Inline SVG or loaded Photo -->
+            </div>
+            
+            <div class="detail-meta-list">
+              <div class="detail-meta-item">
+                <span class="meta-label">Coordinates</span>
+                <span class="meta-val" id="detail-coords">9.6548, 106.3982</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="meta-label">System Size</span>
+                <span class="meta-val text-primary" id="detail-capacity">3.2 kWp</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="meta-label">Battery Backup</span>
+                <span class="meta-val" id="detail-battery">7.2 kWh (Lithium-ion)</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="meta-label">Usage Purpose</span>
+                <span class="meta-val" id="detail-purpose">Shrimp Pond Aeration</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="meta-label">Baseline Replaced</span>
+                <span class="meta-val text-warning" id="detail-baseline">Diesel Generator</span>
+              </div>
+              <div class="detail-meta-item">
+                <span class="meta-label">Installation Date</span>
+                <span class="meta-val" id="detail-install-date">June 10, 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Emissions Tracker & Monthly Log list -->
+          <div class="detail-stats-pane">
+            <div class="detail-kpis">
+              <div class="detail-kpi-box">
+                <span class="kpi-label">Cumulative Solar Energy</span>
+                <h4 id="detail-total-kwh">0 kWh</h4>
+              </div>
+              <div class="detail-kpi-box green-highlight">
+                <span class="kpi-label">Avoided CO₂ Emissions</span>
+                <h4 id="detail-total-co2">0.00 kg</h4>
+              </div>
+            </div>
+
+            <h4 class="section-title">Household MRV Activity Logs</h4>
+            <div class="table-container inline-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Energy (kWh)</th>
+                    <th>Status</th>
+                    <th>Verification</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-mrv-logs-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="edit-household-profile-btn">Edit Profile</button>
+        <button class="btn btn-danger" id="delete-household-profile-btn">Delete Profile</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal: Record / Add MRV Monthly Performance Log -->
+  <div class="modal-overlay" id="mrv-log-overlay">
+    <div class="modal-card modal-medium glass-modal" id="mrv-log-modal">
+      <div class="modal-header">
+        <h3>Log System Performance Record</h3>
+        <button class="btn-close" id="close-mrv-log-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="mrv-log-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="mrv-household-select">Select Solar Household *</label>
+            <select id="mrv-household-select" class="form-input" required>
+              <option value="">-- Choose Household --</option>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="mrv-month">Reporting Month *</label>
+              <input type="month" id="mrv-month" required value="2026-05">
+            </div>
+            <div class="form-group">
+              <label for="mrv-status">System Operation Status *</label>
+              <select id="mrv-status" class="form-input" required>
+                <option value="Active">Operational / Active</option>
+                <option value="Degraded">Degraded Performance</option>
+                <option value="Offline">System Offline</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="mrv-energy">Energy Generated (kWh) *</label>
+              <input type="number" id="mrv-energy" required placeholder="e.g. 150" min="0">
+            </div>
+            <div class="form-group">
+              <label for="mrv-evidence-type">Verification Evidence Type *</label>
+              <select id="mrv-evidence-type" class="form-input" required>
+                <option value="Smart Meter Report">Smart Meter Connected Log</option>
+                <option value="Utility Bill Scan">Utility Grid Net-metering Bill</option>
+                <option value="Physical Inspection Photo">Physical Photo / Field Audit Record</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mrv-evidence-url">Evidence Verification Text / File Reference *</label>
+            <input type="text" id="mrv-evidence-url" required placeholder="e.g. Smart Meter Inverter Serial: INV-7721, or Upload reference">
+          </div>
+          
+          <div class="form-group">
+            <label for="mrv-verification">Auditor Validation Status *</label>
+            <select id="mrv-verification" class="form-input" required>
+              <option value="Verified">Verified & Approved (Carbon Crediting Ready)</option>
+              <option value="Pending" selected>Pending Review</option>
+              <option value="Flagged">Flagged (Discrepancy / Alert)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-mrv-log-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Log Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lucide Icons Library (loaded from CDN, handles replacing all data-lucide icons) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Load Scripts -->
+  <script src="demoData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
